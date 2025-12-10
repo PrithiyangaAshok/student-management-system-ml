@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head><title>Student Dashboard</title></head>
+<body>
+  <h2>Student Dashboard</h2>
+  <p>
+    Total Students: {{ total }} |
+    Avg Marks: {{ avg_marks }} |
+    Avg Attendance: {{ avg_attendance }}%
+  </p>
+
+  <a href="/add">+ Add Student</a> |
+  <a href="/logout">Logout</a>
+
+  <form method="get" action="/">
+    <input type="text" name="q" placeholder="Search by name/reg/department" value="{{ q }}">
+    <button type="submit">Search</button>
+  </form>
+
+  <table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+      <th>Name</th><th>Reg No</th><th>Dept</th>
+      <th>Year</th><th>Marks</th><th>Attendance</th>
+      <th>Actions</th>
+    </tr>
+    {% for s in students %}
+    <tr>
+      <td>{{ s.name }}</td>
+      <td>{{ s.reg_no }}</td>
+      <td>{{ s.department }}</td>
+      <td>{{ s.year }}</td>
+      <td>{{ s.marks }}</td>
+      <td>{{ s.attendance }}</td>
+      <td>
+        <a href="/predict/{{ s.id }}">Predict</a> |
+        <a href="/edit/{{ s.id }}">Edit</a> |
+        <a href="/delete/{{ s.id }}" onclick="return confirm('Delete?')">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
